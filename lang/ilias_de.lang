@@ -1036,3 +1036,5 @@ review_mode#:#Bereitstellung
 personal_data_export#:#Abruf personenbezogener Daten
 personal_data_export_info#:#Geben Sie den Anmeldenamen der Person ein, um einen Export der personenbezogenen Daten zu erstellen. Das heruntergeladene Archiv enthält eine data.json mit allen strukturierten Benutzerdaten sowie alle Dateien mit Personenbezug.
 personal_data_export_cancelled#:#Der Anmeldename konnte nicht gefunden werden.
+cron_documentation_files_title#:#Langtext-Aufgaben Documentationsdateien vorbereiten
+cron_documentation_files_description#:#Fehlende Dokumentationsdateien werden automatisch erstellt. Dateien, die in der Dokumentation verwendet werden (z. B. Abgaben und Korrekturberichte), werden einmalig vorab erstellt und gespeichert und müssen bei jedem Download nicht neu generiert werden. Sind bereits alle Dokumentationsdateien vorhanden, startet der Download direkt.

@@ -20,6 +20,7 @@ use ILIAS\Plugin\LongEssayAssessment\System\File\Stakeholder;
 use ILIAS\Cron\CronJob;
 use ILIAS\Cron\CronException;
 use ILIAS\Plugin\LongEssayAssessment\Cron\FileCleanup;
+use ILIAS\Plugin\LongEssayAssessment\Cron\PrepareDocumentationFiles;
 
 /**
  * Basic plugin file
@@ -329,7 +330,8 @@ class ilLongEssayAssessmentPlugin extends ilRepositoryObjectPlugin implements \I
     {
         return $this->cron_classes ??= [
             ReviewNotification::id => ReviewNotification::class,
-            FileCleanup::id => FileCleanup::class
+            FileCleanup::id => FileCleanup::class,
+            PrepareDocumentationFiles::id => PrepareDocumentationFiles::class,
         ];
     }
 

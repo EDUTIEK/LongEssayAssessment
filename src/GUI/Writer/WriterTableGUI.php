@@ -461,7 +461,7 @@ abstract class WriterTableGUI extends BaseGUI implements DataTableParent, Filter
     {
         $writer_ids = array_map(fn(WriterItem $item) => $item->getId(), $items);
         $background = $this->assessment_api->export($this->object->getContextId())->downloadWritings(
-            $this->assessment_api->writingTask()->allByWriterIds($writer_ids),
+            $this->assessment_api->writingTask()->getByWriterIds($writer_ids),
             false
         );
         if ($background) {

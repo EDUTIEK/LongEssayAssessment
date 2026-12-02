@@ -42,6 +42,8 @@ use Edutiek\AssessmentService\Task\CorrectionProcess\FullService as CorrectionPr
 use ILIAS\Plugin\LongEssayAssessment\Jump;
 use Edutiek\AssessmentService\Assessment\Data\WritingTask;
 use ILIAS\UI\Implementation\Component\Input\Input;
+use Edutiek\AssessmentService\Assessment\WritingTask\FullService as WritingTaskService;
+use Edutiek\AssessmentService\Assessment\Data\WriterTaskKey;
 
 /**
  *Start page for correctors
@@ -70,6 +72,7 @@ class CorrectorStartGUI extends BaseGUI implements DataTableParent, FilterParent
     private PermissionService $perms;
     private CorrectionProcess $correction_process;
     private ItemsService $items_service;
+    private WritingTaskService $writing_task_service;
 
     public function __construct(BaseObjectData $object)
     {
@@ -91,6 +94,8 @@ class CorrectorStartGUI extends BaseGUI implements DataTableParent, FilterParent
         $this->writer_service = $this->assessment_api->writer();
         $this->assessment_status_service = $this->task_api->assessmentStatus();
         $this->correction_process = $this->task_api->correctionProcess();
+        $this->writing_task_service = $this->assessment_api->writingTask();
+
     }
 
     /**
@@ -487,8 +492,9 @@ class CorrectorStartGUI extends BaseGUI implements DataTableParent, FilterParent
     public function downloadWrittenPdf(array $items)
     {
         if ($this->settings->getDownloadWriting()) {
-            $writings = array_map(fn(CorrectorStartItem $item) =>
-            new WritingTask($item->getAssignment()->getWriterId(), $item->getAssignment()->getTaskId()), $items);
+            $keys = array_map(fn(CorrectorStartItem $item) =>
+            new WriterTaskKey($item->getWriter()->getId(), $item->getAssignment()->getTaskId()), $items);
+            $writings = $this->writing_task_service->getByKeys($keys);
 
             $background = $this->assessment_api->export($this->object->getContextId())->downloadWritings($writings, true);
             if ($background) {
@@ -502,8 +508,9 @@ class CorrectorStartGUI extends BaseGUI implements DataTableParent, FilterParent
     public function downloadCorrectedPdf(array $items)
     {
         if ($this->settings->getDownloadCorrection()) {
-            $writings = array_map(fn(CorrectorStartItem $item) =>
-            new WritingTask($item->getAssignment()->getWriterId(), $item->getAssignment()->getTaskId()), $items);
+            $keys = array_map(fn(CorrectorStartItem $item) =>
+            new WriterTaskKey($item->getWriter()->getId(), $item->getAssignment()->getTaskId()), $items);
+            $writings = $this->writing_task_service->getByKeys($keys);
 
             $background = $this->assessment_api->export($this->object->getContextId())->downloadCorrections($writings, true, false);
             if ($background) {

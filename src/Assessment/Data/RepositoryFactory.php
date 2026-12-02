@@ -129,4 +129,9 @@ class RepositoryFactory implements \Edutiek\AssessmentService\Assessment\Data\Re
     {
         return $this->repo(NotificationQueueRepo::class, NotificationQueue::class);
     }
+
+    public function writingTask(): WritingTaskRepo
+    {
+        return $this->repo(WritingTaskRepo::class, WritingTask::class);
+    }
 }

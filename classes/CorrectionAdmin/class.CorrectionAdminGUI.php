@@ -33,6 +33,8 @@ use Edutiek\AssessmentService\System\Data\Result;
 use ilSession;
 
 use function ILIAS\UI\examples\Input\Field\Url\with_value;
+use Edutiek\AssessmentService\Assessment\WritingTask\FullService as WritingTaskService;
+use Edutiek\AssessmentService\Assessment\Data\WriterTaskKey;
 
 /**
  * Correction Admin GUI class
@@ -57,6 +59,7 @@ class CorrectionAdminGUI extends BaseGUI
     private GradingService $grading_service;
     private CorrectionSettings $correction_settings;
     private CorrectionProcess $correction_process;
+    private WritingTaskService $writing_task_service;
 
     public function __construct(BaseObjectData $object)
     {
@@ -70,6 +73,7 @@ class CorrectionAdminGUI extends BaseGUI
         $this->corrector_service = $this->assessment_api->corrector();
         $this->grading_service = $this->assessment_api->assessmentGrading();
         $this->correction_process = $this->task_api->correctionProcess();
+        $this->writing_task_service = $this->assessment_api->writingTask();
     }
 
     private function exportTableAction(): Action\Export
@@ -116,16 +120,14 @@ class CorrectionAdminGUI extends BaseGUI
     {
         $items = array_filter($items, fn(CorrectionItem $item) => $this->removeAuthorizationsEnabled($item));
 
-        $writing_tasks = [];
-        foreach ($items as $item) {
-            $writing_tasks[] = new WritingTask($item->getWriter()->getId(), $item->getTaskSettings()->getTaskId());
-        }
+        $keys = array_map(fn(CorrectionItem $item) =>
+            new WriterTaskKey($item->getWriter()->getId(), $item->getTaskSettings()->getTaskId()), $items);
 
         $step = $this->ui_factory->input()->field()->radio(
             $this->plugin->txt('remove_correction_step'),
             $this->plugin->txt('remove_correction_step_info')
         );
-        foreach ($this->correction_process->getRemovableStepsOptions($writing_tasks) as $value => $label) {
+        foreach ($this->correction_process->getRemovableStepsOptions($keys) as $value => $label) {
             $step = $step->withOption($value, $label);
             $step = $step->withValue($step->getValue() ?? $value);
         }
@@ -458,8 +460,9 @@ class CorrectionAdminGUI extends BaseGUI
      */
     public function downloadCorrectedPdf(array $items)
     {
-        $writings = array_map(fn(CorrectionItem $item) =>
-        new WritingTask($item->getWriter()->getId(), $item->getTaskSettings()->getTaskId()), $items);
+        $keys = array_map(fn(CorrectionItem $item) =>
+            new WriterTaskKey($item->getWriter()->getId(), $item->getTaskSettings()->getTaskId()), $items);
+        $writings = $this->writing_task_service->getByKeys($keys);
 
         $background = $this->assessment_api->export($this->object->getContextId())->downloadCorrections($writings, false, false);
         if ($background) {
@@ -483,8 +486,9 @@ class CorrectionAdminGUI extends BaseGUI
      */
     public function downloadWrittenPdf(array $items)
     {
-        $writings = array_map(fn(CorrectionItem $item) =>
-            new WritingTask($item->getWriter()->getId(), $item->getTaskSettings()->getTaskId()), $items);
+        $keys = array_map(fn(CorrectionItem $item) =>
+            new WriterTaskKey($item->getWriter()->getId(), $item->getTaskSettings()->getTaskId()), $items);
+        $writings = $this->writing_task_service->getByKeys($keys);
 
         $background = $this->assessment_api->export($this->object->getContextId())->downloadWritings($writings, false);
         if ($background) {

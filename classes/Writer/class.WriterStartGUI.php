@@ -43,6 +43,8 @@ use ILIAS\Data\Password;
 use ILIAS\UI\Implementation\Component\Input\Container\Form\Standard;
 use ILIAS\Plugin\LongEssayAssessment\UI\Viewer\HtmlContent;
 use Edutiek\AssessmentService\System\Data\HeadlineScheme;
+use Edutiek\AssessmentService\Assessment\WritingTask\FullService as WritingTaskService;
+use Edutiek\AssessmentService\Assessment\Data\WriterTaskKey;
 
 /**
  * @ilCtrl_isCalledBy ILIAS\Plugin\LongEssayAssessment\Writer\WriterStartGUI: ilObjLongEssayAssessmentGUI
@@ -55,7 +57,7 @@ class WriterStartGUI extends BaseGUI
     private readonly WritingSettings $writing_settings;
     private Writer $writer;
     private WorkingTime $working_time;
-
+    private WritingTaskService $writing_task_service;
 
     public function __construct(BaseObjectData $object)
     {
@@ -70,6 +72,7 @@ class WriterStartGUI extends BaseGUI
                 ->setAssId($this->object->getAssId())
                 ->setUserId($this->user->getId());
         $this->working_time = $this->assessment_api->workingTime($this->writer);
+        $this->writing_task_service = $this->assessment_api->writingTask();
     }
 
     public function executeCommand(): void
@@ -420,7 +423,7 @@ class WriterStartGUI extends BaseGUI
 
         $task_id = $this->get->integer('task_id', 0);
         $this->assessment_api->export($this->object->getContextId())->downloadWritings(
-            [new WritingTask($this->writer->getId(), $task_id)],
+            $this->writing_task_service->getByKeys([new WriterTaskKey($this->writer->getId(), $task_id)]),
             false
         );
     }
@@ -435,7 +438,7 @@ class WriterStartGUI extends BaseGUI
 
         $task_id = $this->get->integer('task_id', 0);
         $this->assessment_api->export($this->object->getContextId())->downloadCorrections(
-            [new WritingTask($this->writer->getId(), $task_id)],
+            $this->writing_task_service->getByKeys([new WriterTaskKey($this->writer->getId(), $task_id)]),
             false,
             $this->assessment_api->correctionSettings()->get()->getAnonymizeCorrectors(),
             Disposition::ATTACHMENT
@@ -451,7 +454,7 @@ class WriterStartGUI extends BaseGUI
 
         $task_id = $this->get->integer('task_id', 0);
         $this->assessment_api->export($this->object->getContextId())->downloadCorrections(
-            [new WritingTask($this->writer->getId(), $task_id)],
+            $this->writing_task_service->getByKeys([new WriterTaskKey($this->writer->getId(), $task_id)]),
             false,
             $this->assessment_api->correctionSettings()->get()->getAnonymizeCorrectors(),
             Disposition::INLINE

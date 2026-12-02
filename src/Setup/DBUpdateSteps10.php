@@ -1854,4 +1854,22 @@ class DBUpdateSteps10 implements \ilDatabaseUpdateSteps
             $this->db->addIndex("xlas_sy_token", ['token'], 'i2');
         }
     }
+
+    public function step_102(): void
+    {
+        if (!$this->db->tableExists('xlas_as_writing_task')) {
+            $fields = [
+                'id' => ['notnull' => 1, 'type' => ilDBConstants::T_INTEGER],
+                'writer_id' => ['notnull' => 1, 'type' => ilDBConstants::T_INTEGER],
+                'task_id' => ['notnull' => 1, 'type' => ilDBConstants::T_INTEGER],
+                'correction_file' => ['notnull' => 0, 'type' => ilDBConstants::T_TEXT, 'length' => 64],
+                'writing_file' => ['notnull' => 0, 'type' => ilDBConstants::T_TEXT, 'length' => 64],
+            ];
+            $this->db->createTable('xlas_as_writing_task', $fields);
+            $this->db->addPrimaryKey('xlas_as_writing_task', ['id']);
+            $this->db->addIndex("xlas_as_writing_task", ["writer_id"], "i1");
+            $this->db->addIndex("xlas_as_writing_task", ["task_id"], "i2");
+            $this->db->createSequence('xlas_as_writing_task');
+        }
+    }
 }

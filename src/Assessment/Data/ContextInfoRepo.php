@@ -60,4 +60,14 @@ class ContextInfoRepo implements \Edutiek\AssessmentService\Assessment\Data\Cont
         }
         return '';
     }
+
+    public function getFirst(int $ass_id, int $user_id): ?ContextInfo
+    {
+        foreach (ilObject::_getAllReferences($ass_id) as $ref_id) {
+            if ($this->access->checkAccessOfUser($user_id, 'read', '', $ref_id)) {
+                return $this->get($ref_id);
+            }
+        }
+        return null;
+    }
 }

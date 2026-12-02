@@ -47,4 +47,14 @@ class PdfSettingsRepo implements \Edutiek\AssessmentService\Assessment\Data\PdfS
     {
         $this->repo->deleteAllBy(['ass_id' => $ass_id]);
     }
+
+    public function oneSettingsVersion(int $ass_id): ?string
+    {
+        // Random string in query to prevent caching
+        $query = "SELECT settings_version FROM " . $this->repo->table() . " WHERE "
+            . $this->repo->where(['ass_id' => $ass_id])
+            . " /* " . bin2hex(random_bytes(16)) . " */";
+
+        return $this->repo->queryStrings($query, 'settings_version')[0] ?? null;
+    }
 }

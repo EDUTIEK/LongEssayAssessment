@@ -1872,4 +1872,12 @@ class DBUpdateSteps10 implements \ilDatabaseUpdateSteps
             $this->db->createSequence('xlas_as_writing_task');
         }
     }
+
+    public function step_103(): void
+    {
+        if (!$this->db->tableColumnExists('xlas_as_pdf_settings', 'settings_version')) {
+            $this->db->addTableColumn('xlas_as_pdf_settings', 'settings_version', [
+                'type' => ilDBConstants::T_TEXT, 'length' => 35, 'notnull' => 0, 'default' => null]);
+        }
+    }
 }

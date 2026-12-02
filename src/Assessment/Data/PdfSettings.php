@@ -32,6 +32,7 @@ class PdfSettings extends \Edutiek\AssessmentService\Assessment\Data\PdfSettings
     private int $ass_id = 0;
     private string $format = PdfFormat::EDUTIEK->value;
     private string $feedback_mode = PdfFeedbackMode::SIDE_LANDSCAPE->value;
+    private ?string $settings_version = null;
 
     public function getAssId(): int
     {
@@ -65,4 +66,14 @@ class PdfSettings extends \Edutiek\AssessmentService\Assessment\Data\PdfSettings
         return $this;
     }
 
+    public function getSettingsVersion(): string
+    {
+       return $this->settings_version ?? '';
+    }
+
+    public function setSettingsVersion(string $version): \Edutiek\AssessmentService\Assessment\Data\PdfSettings
+    {
+        $this->settings_version = $version;
+        return $this;
+    }
 }

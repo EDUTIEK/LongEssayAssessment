@@ -14,7 +14,7 @@ use LTI\ilGlobalTemplate;
 class CollectionGUI
 {
     private int $ref_id;
-    private ?\ilObjCourse $object;
+    private \ilObjCourse|\ilObjGroup|null $object;
     private \ilCtrlInterface $ctrl;
     private \ilAccessHandler $access;
     private \ilGlobalTemplateInterface $tpl;
@@ -78,7 +78,12 @@ class CollectionGUI
     private function prepareOutput()
     {
         $type = $this->object->getType();
-        $this->ctrl->setParameterByClass('ilObjCourseGUI', 'ref_id', $this->object->getRefId());
+        $class = match(get_class($this->object)){
+            \ilObjCourse::class => 'ilObjCourseGUI',
+            \ilObjGroup::class => 'ilObjGroupGUI',
+        };
+
+        $this->ctrl->setParameterByClass($class, 'ref_id', $this->object->getRefId());
         $this->locator->addRepositoryItems($this->object->getRefId());
 
         $this->tpl->setLocator();

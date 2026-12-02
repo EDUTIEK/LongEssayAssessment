@@ -5,7 +5,7 @@ use ILIAS\Plugin\LongEssayAssessment\Collection\CollectionGUI;
 /**
  * Organisational Settings
  *
- * @ilCtrl_isCalledBy ilLongEssayAssessmentDispatchGUI: ilObjCourseGUI
+ * @ilCtrl_isCalledBy ilLongEssayAssessmentDispatchGUI: ilObjCourseGUI, ilObjGroupGUI
  */
 class ilLongEssayAssessmentDispatchGUI extends ilObjPluginDispatchGUI implements ilCtrlBaseClassInterface
 {

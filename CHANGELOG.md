@@ -3,6 +3,14 @@
 Please look at the [changelog of version 3](https://github.com/EDUTIEK/LongEssayAssessment/blob/release3_ilias9/CHANGELOG.md)
 for changes in that version.
 
+## Version 10.6 (2026-12-04)
+
+Bug fixes
+- Fix call of collection tab in groups
+- Fix display of former text marks in corrector and PDF file
+- Delete xlas_as_writer_client at uninstall
+- Make stakeholder migration fault-tolerant
+
 ## Version 10.5 (2026-11-25)
 
 New functions, Visible changes

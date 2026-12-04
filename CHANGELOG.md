@@ -3,6 +3,13 @@
 Please look at the [changelog of version 3](https://github.com/EDUTIEK/LongEssayAssessment/blob/release3_ilias9/CHANGELOG.md)
 for changes in that version.
 
+## Upcoming version
+
+Bug fixes
+- Fix call of collection tab in groups
+- Fix display of former text marks in corrector and PDF file
+
+
 ## Version 10.5 (2026-11-25)
 
 New functions, Visible changes

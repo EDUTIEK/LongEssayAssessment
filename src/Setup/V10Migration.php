@@ -102,7 +102,7 @@ class V10Migration
 
     public function migrateStakeholders(): void
     {
-        $stakeholder = new Stakeholder();
+        $stakeholder = new Stakeholder((defined('SYSTEM_USER_ID') ? (int) SYSTEM_USER_ID : 6));
         $qname = $stakeholder->getFullyQualifiedClassName();
         $id = $stakeholder->getId();
         $old_stkh = ['xlas_essay_image', 'xlas_essay', 'xlas_resource'];
@@ -199,7 +199,8 @@ class V10Migration
             // The default value for type int(11) is used.
             if (!isset($info['src_table'])) {
                 $what[] = sprintf('%s AS %s', $quote(
-                    $info['Default'] ?? $this->dbDefault($info['Type'] ?? 'int(11)')), $quote_id($field));
+                    $info['Default'] ?? $this->dbDefault($info['Type'] ?? 'int(11)')
+                ), $quote_id($field));
             } else {
                 $join[] = $info['src_table'];
                 $what[] = $this->sprintfId('%s.%s AS %s', $info['src_table'], $info['Field'], $field);

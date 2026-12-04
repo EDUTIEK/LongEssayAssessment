@@ -97,6 +97,7 @@ class DBUpdateSteps10 implements \ilDatabaseUpdateSteps
             'xlas_as_pdf_settings',
             'xlas_as_token',
             'xlas_as_writer',
+            'xlas_as_writer_client',
             'xlas_et_essay',
             'xlas_et_essay_image',
             'xlas_et_marked_pdf',
@@ -1825,7 +1826,7 @@ class DBUpdateSteps10 implements \ilDatabaseUpdateSteps
         }
     }
 
-    public  function step_100(): void
+    public function step_100(): void
     {
         $query = "
             UPDATE xlas_as_corr_settings SET max_no_stitch_distance = max_no_procedure_distance

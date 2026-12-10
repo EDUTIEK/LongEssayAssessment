@@ -100,6 +100,7 @@ readonly class RestContext implements \Edutiek\AssessmentService\System\Rest\Res
         foreach ($session_ids as $id) {
             $this->setSessionExpires($id, ilSession::getExpireValue());
         }
+
     }
 
     /**

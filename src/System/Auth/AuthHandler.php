@@ -73,6 +73,16 @@ readonly class AuthHandler implements \Edutiek\AssessmentService\System\Auth\Aut
     }
 
     /**
+     * Handle a successful login attempt
+     */
+    public function handleSuccessfulLogin(int $user_id): void
+    {
+        $user_obj = new ilObjUser($user_id);
+        $user_obj->refreshLogin();
+        $user_obj->update();
+    }
+
+    /**
      * @see ilAuthFrontend::handleLoginAttempts
      */
     public function handleFailedLogin(int $user_id): void

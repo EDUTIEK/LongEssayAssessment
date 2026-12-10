@@ -38,7 +38,8 @@ readonly class Setup extends \Edutiek\AssessmentService\System\Data\Setup
         private string $absolute_artifacts_path,
         private string $default_language,
         private DateTimeZone $default_timezone,
-        private array $active_cron_jobs
+        private array $active_cron_jobs,
+        private ?int $session_expire
     ) {
     }
 
@@ -96,5 +97,10 @@ readonly class Setup extends \Edutiek\AssessmentService\System\Data\Setup
     public function isCronJobActive(CronJobId $job_id): bool
     {
         return in_array($job_id, $this->active_cron_jobs);
+    }
+
+    public function getSessionExpire(): ?int
+    {
+        return $this->session_expire;
     }
 }

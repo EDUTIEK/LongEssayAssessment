@@ -22,7 +22,7 @@ namespace ILIAS\Plugin\LongEssayAssessment\System\Data;
 
 use ILIAS\Plugin\LongEssayAssessment\Common\RecordRepo\RepositoryInterface;
 use Edutiek\AssessmentService\System\Data\Token;
-use DateTimeImmutable;
+use DateTimeInterface;
 
 readonly class TokenRepo implements \Edutiek\AssessmentService\System\Data\TokenRepo
 {
@@ -30,13 +30,12 @@ readonly class TokenRepo implements \Edutiek\AssessmentService\System\Data\Token
     {
     }
 
-    public function new(int $user_id): Token
+    public function new(int $user_id, ?int $expire): Token
     {
         /** @var Token $token */
         $token = $this->repo->new()
             ->setUserId($user_id)
-            ->setToken(bin2hex(random_bytes(16)))
-            ->setNewValidity();
+            ->renew($expire);
 
         $this->repo->replace($token);
 

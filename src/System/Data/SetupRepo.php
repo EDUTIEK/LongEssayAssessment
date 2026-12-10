@@ -47,6 +47,9 @@ class SetupRepo implements \Edutiek\AssessmentService\System\Data\SetupRepo
 
             $apps_config = $this->readAppsConfig();
 
+            $expire = (int) $this->client_ini->readVariable('session', 'expire');
+            $expire = empty($expire) ? null : $expire;
+
             $this->setup = new Setup(
                 $this->client_ini->readVariable('client', 'name'),
                 $this->frontendBaseUrl($apps_config, Frontend::WRITER),
@@ -59,7 +62,8 @@ class SetupRepo implements \Edutiek\AssessmentService\System\Data\SetupRepo
                 self::ARTI_DIR,
                 $this->lng->getDefaultLanguage(),
                 new DateTimeZone(date_default_timezone_get()),
-                $job_ids
+                $job_ids,
+                $expire
             );
         }
 

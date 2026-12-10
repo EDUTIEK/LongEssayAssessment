@@ -31,6 +31,7 @@ use Exception;
 use LogicException;
 use ReflectionClass;
 use ReflectionProperty;
+use DateTimeInterface;
 
 class Generate
 {
@@ -87,7 +88,7 @@ class Generate
             'float' => ilDBConstants::T_FLOAT,
             'int' => ilDBConstants::T_INTEGER,
             'bool' => ilDBConstants::T_INTEGER,
-            DateTime::class, DateTimeImmutable::class => ilDBConstants::T_TIMESTAMP,
+            DateTimeInterface::class, DateTime::class, DateTimeImmutable::class => ilDBConstants::T_TIMESTAMP,
             default => throw new Exception('Cannot infer db type for: ' . var_export($php_type, true)),
         };
     }

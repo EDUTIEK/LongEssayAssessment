@@ -28,8 +28,8 @@ use Edutiek\AssessmentService\EssayTask\Api\Factory as EssayTaskFactory;
 use Edutiek\AssessmentService\EssayTask\Api\ForClients as EssayTaskApi;
 use Edutiek\AssessmentService\System\Api\Factory as SystemFactory;
 use Edutiek\AssessmentService\System\Api\ForClients as SystemClientApi;
-use Edutiek\AssessmentService\System\Api\ForConstraints as ConstraintApi;
-use Edutiek\AssessmentService\System\Api\ForEvents as EventApi;
+use Edutiek\AssessmentService\System\Api\ConstraintCollectors as ConstraintApi;
+use Edutiek\AssessmentService\System\Api\EventDispatchers as EventApi;
 use Edutiek\AssessmentService\System\Api\ForServices as SystemServicesApi;
 use Edutiek\AssessmentService\System\EventHandling\Dispatcher;
 use Edutiek\AssessmentService\Task\Api\Factory as TaskFactory;
@@ -289,7 +289,7 @@ class PluginDic
         // Constraint Handling
 
         $dic[ConstraintApi::class] = function (Container $dic) {
-            return $dic[SystemFactory::class]->forConstraints([
+            return $dic[SystemFactory::class]->constraintCollectors([
                 $dic[AssessmentFactory::class]->forConstraints(),
                 $dic[EssayTaskFactory::class]->forConstraints(),
                 $dic[TaskFactory::class]->forConstraints(),
@@ -299,10 +299,11 @@ class PluginDic
         // Event Handling
 
         $dic[EventApi::class] = function (Container $dic) {
-            return $dic[SystemFactory::class]->forEvents([
+            return $dic[SystemFactory::class]->eventDispatchers([
                 $dic[AssessmentFactory::class]->forEvents(),
                 $dic[EssayTaskFactory::class]->forEvents(),
                 $dic[TaskFactory::class]->forEvents(),
+                $dic[SystemFactory::class]->forEvents()
             ]);
         };
 

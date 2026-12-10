@@ -6,8 +6,8 @@ namespace ILIAS\Plugin\LongEssayAssessment\Dependencies;
 
 use Edutiek\AssessmentService\Assessment\Api\Factory as AssessmentFactory;
 use Edutiek\AssessmentService\Assessment\Api\ForTasks as AssessmentApi;
-use Edutiek\AssessmentService\System\Api\ForConstraints as ConstraintApi;
-use Edutiek\AssessmentService\System\Api\ForEvents as EventApi;
+use Edutiek\AssessmentService\System\Api\ConstraintCollectors as ConstraintApi;
+use Edutiek\AssessmentService\System\Api\EventDispatchers as EventApi;
 use Edutiek\AssessmentService\System\Api\ForServices as SystemApi;
 use Edutiek\AssessmentService\System\ConstraintHandling\Collector;
 use Edutiek\AssessmentService\System\EventHandling\Dispatcher;

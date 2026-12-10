@@ -27,6 +27,7 @@ use DateTimeImmutable;
 use Exception;
 use ilDBInterface;
 use PDOStatement;
+use DateTimeInterface;
 
 /**
  * @template A of object
@@ -226,8 +227,8 @@ class DatabaseRepository implements RepositoryInterface
             return '(' . join(' OR ', array_map($this->equals(...), array_keys($right->conditions()), array_values($right->conditions()))) . ')';
         }
 
-        if($right instanceof LikeCond){
-            return $right->condition($quote_id($left), fn (string $value) => $this->db->quote($value, ilDBConstants::T_TEXT));
+        if ($right instanceof LikeCond) {
+            return $right->condition($quote_id($left), fn(string $value) => $this->db->quote($value, ilDBConstants::T_TEXT));
         }
 
         return match (gettype($right)) {
@@ -282,7 +283,7 @@ class DatabaseRepository implements RepositoryInterface
             'bool' => (bool) $value,
             'float' => (float) $value,
             DateTime::class => new DateTime($value, $this->time_zone),
-            DateTimeImmutable::class => new DateTimeImmutable($value, $this->time_zone),
+            DateTimeInterface::class, DateTimeImmutable::class => new DateTimeImmutable($value, $this->time_zone),
             default => throw new Exception('Unsupported type: ' . $type),
         };
     }
@@ -292,7 +293,7 @@ class DatabaseRepository implements RepositoryInterface
         return match ($this->handleNullable($type, $value)) {
             null => null,
             'string', 'int', 'bool', 'float', => (string) $value,
-            DateTime::class, DateTimeImmutable::class => $value->setTimezone($this->time_zone)->format('Y-m-d H:i:s'),
+            DateTimeInterface::class, DateTime::class, DateTimeImmutable::class => $value->setTimezone($this->time_zone)->format('Y-m-d H:i:s'),
             default => throw new Exception('Unsupported type: ' . $type),
         };
     }

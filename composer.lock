@@ -246,12 +246,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/EDUTIEK/assessment-service.git",
-                "reference": "52c9438d4bfb26ca88de476242c1da9e138e4d65"
+                "reference": "47a053e2a8faccce5eeed49efe46ac87cba722a7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/EDUTIEK/assessment-service/zipball/52c9438d4bfb26ca88de476242c1da9e138e4d65",
-                "reference": "52c9438d4bfb26ca88de476242c1da9e138e4d65",
+                "url": "https://api.github.com/repos/EDUTIEK/assessment-service/zipball/47a053e2a8faccce5eeed49efe46ac87cba722a7",
+                "reference": "47a053e2a8faccce5eeed49efe46ac87cba722a7",
                 "shasum": ""
             },
             "require": {
@@ -297,7 +297,7 @@
                 "source": "https://github.com/EDUTIEK/assessment-service/tree/pilot_11",
                 "issues": "https://github.com/EDUTIEK/assessment-service/issues"
             },
-            "time": "2026-11-27T09:05:51+00:00"
+            "time": "2026-12-11T20:22:52+00:00"
         },
         {
             "name": "fig/http-message-util",

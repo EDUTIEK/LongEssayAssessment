@@ -7,6 +7,7 @@ for changes in that version.
 
 Bug Fixes
 - Application of writing steps after transmission error (#49007)
+- Reactivate cross symbol in image based PDF marking
 
 ## Version 10.6 (2026-12-04)
 

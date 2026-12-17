@@ -8,6 +8,8 @@ for changes in that version.
 Bug Fixes
 - Application of writing steps after transmission error (#49007)
 - Reactivate cross symbol in image based PDF marking
+- Prevent opening writer or corrector app in parallel browser windows
+- Warn when writer or corrector app window is closed with unsent changes
 
 ## Version 10.6 (2026-12-04)
 

@@ -10,6 +10,7 @@ Bug Fixes
 - Reactivate cross symbol in image based PDF marking
 - Prevent opening writer or corrector app in parallel browser windows
 - Warn when writer or corrector app window is closed with unsent changes
+- Fault-tolerant cloning of writing settings
 
 ## Version 10.6 (2026-12-04)
 

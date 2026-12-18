@@ -1897,4 +1897,15 @@ class DBUpdateSteps10 implements \ilDatabaseUpdateSteps
             $this->db->addPrimaryKey('xlas_sy_user_auth', ['user_id']);
         }
     }
+
+    public function step_105(): void
+    {
+        if (!$this->db->tableColumnExists('xlas_ta_corr_prefs', 'summary_show_paragraphs')) {
+            $this->db->addTableColumn('xlas_ta_corr_prefs', 'summary_show_paragraphs', [
+                'type' => ilDBConstants::T_INTEGER,
+                'notnull' => false,
+                'default' => 0
+            ]);
+        }
+    }
 }

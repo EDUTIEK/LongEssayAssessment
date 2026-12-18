@@ -31,6 +31,7 @@ class CorrectorPrefs extends \Edutiek\AssessmentService\Task\Data\CorrectorPrefs
     private float $essay_page_zoom = 0;
     private float $essay_text_zoom = 0;
     private float $summary_text_zoom = 0;
+    private bool $summary_show_paragraphs = false;
     private ?string $default_shape = null;
     private bool $display_labels = false;
     private bool $select_words = true;
@@ -73,6 +74,16 @@ class CorrectorPrefs extends \Edutiek\AssessmentService\Task\Data\CorrectorPrefs
     public function setSummaryTextZoom(float $summary_text_zoom): self
     {
         $this->summary_text_zoom = $summary_text_zoom;
+        return $this;
+    }
+    public function getSummaryShowParagraphs(): bool
+    {
+        return $this->summary_show_paragraphs;
+    }
+
+    public function setSummaryShowParagraphs(bool $summary_show_paragraphs): self
+    {
+        $this->summary_show_paragraphs = $summary_show_paragraphs;
         return $this;
     }
     public function getDefaultShape(): ?string

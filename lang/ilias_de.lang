@@ -406,13 +406,11 @@ remove_authorizations_changed#:#Zurückgezogen:
 remove_authorizations_unchanged#:#Unverändert:
 remove_authorizations_failed#:#Ihre Auswahl enthält keine Freigaben die zurückgezogen können.
 remove_own_authorization#:#Eigene Freigabe zurückziehen
-confirm_remove_own_authorization#:#Möchten Sie folgende Korrektur-Freigaben zurückziehen? Diese Aktion wird protokolliert.
+confirm_remove_own_authorization#:#Möchten Sie folgende Korrektur-Freigaben zurückziehen?
 remove_own_authorization_done#:#Ihre Korrektur-Freigabe wurde zurückgezogen.
 remove_own_authorization_failed#:#In Ihrer Auswahl waren keine Korrekturen, deren Freigabe zurückgezogen werden kann.
 remove_first_authorization#:#Freigabe Erstkorrektur zurückziehen
-confirm_remove_first_authorization#:#Möchten Sie die Freigabe der Erstkorrektur zurückziehen? Diese Aktion wird protokolliert.
-remove_first_authorization_reason#:#Begründung
-remove_first_authorization_reason_info#:#Diese Begründung wird in eine E-Mail-Benachrichtigung an den Erstkorrektor eingefügt.
+confirm_remove_first_authorization#:#Möchten Sie die Freigabe der Erstkorrektur zurückziehen?
 remove_first_authorization_done#:#Die Freigabe der Erstkorrektur wurde zurückgezogen.
 remove_first_authorization_failed#:#Die Freigabe der Erstkorrektur konnte nicht zurückgezogen werden.
 own_position#:#Funktion

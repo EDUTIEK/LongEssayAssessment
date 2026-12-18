@@ -132,12 +132,7 @@ class CorrectionAdminGUI extends BaseGUI
 
         $fields = [
             'info' => $this->getTableActionInfoField($items),
-            'step' => $step,
-            'reason' => $this->ui_factory->input()->field()->textarea(
-                $this->plugin->txt('remove_correction_step_note'),
-                $this->plugin->txt('remove_correction_step_note_info')
-            )->withAdditionalTransformation($this->refinery->string()->hasMinLength(5))
-
+            'step' => $step
         ];
 
         return $fields;
@@ -162,13 +157,12 @@ class CorrectionAdminGUI extends BaseGUI
                 $this->failure($this->plugin->txt('remove_correction_step_not_found'), true);
                 $this->ctrl->redirect($this);
             }
-            $reason = $data['reason'];
 
             $result = $this->correction_process->removeEqualOrHigherSteps(
                 $item->getTaskSettings()->getTaskId(),
                 $writer,
                 $step,
-                $reason
+                null
             );
             if ($result->isOk()) {
                 $changed[] = $name;

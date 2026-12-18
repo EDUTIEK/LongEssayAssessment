@@ -300,10 +300,6 @@ class CorrectorStartGUI extends BaseGUI implements DataTableParent, FilterParent
         $fields = [
             'info' => $this->plugin_ui_factory->field()->info($this->plugin->txt('participant'))
             ->withInfo($this->ui_factory->listing()->unordered([$item->getWriter()->getPseudonym()])),
-            'reason' => $this->ui_factory->input()->field()->textarea(
-                $this->plugin->txt('remove_first_authorization_reason'),
-            )->withAdditionalTransformation($this->refinery->string()->hasMinLength(5))
-            ->withRequired(true)
         ];
 
         return $fields;
@@ -494,7 +490,7 @@ class CorrectorStartGUI extends BaseGUI implements DataTableParent, FilterParent
     protected function removeFirstAuthorization(array $items, array $data)
     {
         $item = reset($items);
-        $result = $this->correction_process->removeFirstAuthorization($item->getAssignment(), $data['reason'] ?? '');
+        $result = $this->correction_process->removeFirstAuthorization($item->getAssignment(), null);
 
         if ($result->isOk()) {
             $this->success($this->plugin->txt('remove_first_authorization_done'), true);

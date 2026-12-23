@@ -160,7 +160,11 @@ class CorrectorStartGUI extends BaseGUI implements DataTableParent, FilterParent
     {
         $this->ctrl->setParameter($this, 'task_id', $item->getAssignment()->getTaskId());
         $this->ctrl->setParameter($this, 'writer_id', $item->getAssignment()->getWriterId());
-        return $this->ctrl->getLinkTarget($this, 'startCorrector');
+        return $this->instanceLockAction(
+            'edutiek-assessment-corrector',
+            $this->ctrl->getLinkTarget($this, 'startCorrector'),
+            $this->plugin->txt('message_corrector_already_open')
+        );
     }
 
     public function getColumns(?array $additional_parameters): array
@@ -462,7 +466,11 @@ class CorrectorStartGUI extends BaseGUI implements DataTableParent, FilterParent
             if (empty($count_filtered)) {
                 $this->toolbar->addComponent($button->withUnavailableAction());
             } else {
-                $this->toolbar->addComponent($button);
+                $this->toolbar->addComponent($this->withInstanceLockCheck(
+                    $button,
+                    'edutiek-assessment-corrector',
+                    $this->plugin->txt('message_corrector_already_open')
+                ));
             }
         }
 

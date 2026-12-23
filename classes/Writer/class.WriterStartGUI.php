@@ -116,13 +116,20 @@ class WriterStartGUI extends BaseGUI
 
     private function fillStartToolbar(): void
     {
+        $lock_name = 'edutiek-assessment-writer';
+        $lock_message = $this->plugin->txt('message_writer_already_open');
+
         if (!$this->working_time->isStarted()) {
             if ($this->perms->canWrite()) {
                 $this->add($modal = $this->buildStartModal());
-                $this->toolbar->addComponent($this->ui_factory->button()->primary(
+                $button = $this->ui_factory->button()->primary(
                     $this->plugin->txt('start_working'),
                     '#'
-                )->withOnClick($modal->getShowSignal()));
+                )->withOnClick($modal->getShowSignal());
+                if ($this->writing_settings->getWritingType() === WritingType::ESSAY_EDITOR) {
+                    $button = $this->withInstanceLockCheck($button, $lock_name, $lock_message);
+                }
+                $this->toolbar->addComponent($button);
             }
         } else {
             switch ($this->writing_settings->getWritingType()) {
@@ -130,21 +137,23 @@ class WriterStartGUI extends BaseGUI
                     if ($this->perms->canWrite()) {
                         if ($this->orga_settings->getStartPassword()) {
                             $this->add($modal = $this->buildContinueModal());
-                            $this->toolbar->addComponent($this->ui_factory->button()->primary(
+                            $button = $this->ui_factory->button()->primary(
                                 $this->plugin->txt('continue_writing'),
                                 '#'
-                            )->withOnClick($modal->getShowSignal()));
+                            )->withOnClick($modal->getShowSignal());
                         } else {
-                            $this->toolbar->addComponent($this->ui_factory->button()->primary(
+                            $button = $this->ui_factory->button()->primary(
                                 $this->plugin->txt('continue_writing'),
                                 $this->ctrl->getLinkTarget($this, 'continueWriting')
-                            ));
+                            );
                         }
+                        $this->toolbar->addComponent($this->withInstanceLockCheck($button, $lock_name, $lock_message));
                     } elseif ($this->perms->canReviewWrittenAssessment() && !$this->writer->getWritingAuthorized()) {
-                        $this->toolbar->addComponent($this->ui_factory->button()->standard(
+                        $button = $this->ui_factory->button()->standard(
                             $this->plugin->txt('review_writing'),
                             $this->ctrl->getLinkTarget($this, 'startWritingReview')
-                        ));
+                        );
+                        $this->toolbar->addComponent($this->withInstanceLockCheck($button, $lock_name, $lock_message));
                     }
                     break;
 

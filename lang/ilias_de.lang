@@ -317,6 +317,8 @@ message_writing_excluded#:#Sie wurden von der Bearbeitung ausgeschlossen.
 message_writing_authorized#:#Sie haben Ihre Bearbeitung zur Korrektur abgegeben.
 message_writing_authorized_link#:#» Bearbeitung verlassen
 message_writing_returned_interrupted#:#Sie haben Ihre Bearbeitung unterbrochen. Klicken Sie auf „Bearbeitung fortsetzen”, um ihre Bearbeitung weiter zu schreiben oder für die Korrektur freizugeben.
+message_writer_already_open#:#Die Schreib-App ist bereits in einem anderen Browser-Fenster oder Tab geöffnet. Bitte schließen Sie das andere Fenster, bevor Sie die Bearbeitung erneut öffnen.
+message_corrector_already_open#:#Die Korrektur-App ist bereits in einem anderen Browser-Fenster oder Tab geöffnet. Bitte schließen Sie das andere Fenster, bevor Sie die Korrektur erneut öffnen.
 continue_writing#:#Bearbeitung fortsetzen
 review_writing#:#Bearbeitung schreibgeschützt einsehen
 assign_mode#:#Korrekturenzuweisung

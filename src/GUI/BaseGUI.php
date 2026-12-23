@@ -225,6 +225,38 @@ abstract class BaseGUI
     }
 
     /**
+     * Attach a client-side Web Locks API check directly to a button
+     */
+    protected function withInstanceLockCheck(
+        \ILIAS\UI\Component\Button\Button $button,
+        string $lock_name,
+        string $message
+    ): \ILIAS\UI\Component\Button\Button {
+        $this->tpl->addJavaScript(\ilLongEssayAssessmentPlugin::assetPath() . '/js/xlas.min.js');
+        $lock_js = json_encode($lock_name, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        $msg_js = json_encode($message, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        return $button->withAdditionalOnLoadCode(
+            fn(string $id): string => "il.Xlas.InstanceLock.guardElement('$id', $lock_js, $msg_js);"
+        );
+    }
+
+    /**
+     * Wrap a link action URL with a client-side Web Locks API check (e.g. for table links)
+     */
+    protected function instanceLockAction(string $lock_name, string $url, string $message): string
+    {
+        $this->tpl->addJavaScript(\ilLongEssayAssessmentPlugin::assetPath() . '/js/xlas.min.js');
+        $quote = static fn(string $value): string => "'"
+            . str_replace(["\\", "'", '"', "\r", "\n"], ["\\\\", "\\'", "\\u0022", '', ' '], $value)
+            . "'";
+        return 'javascript:il.Xlas.InstanceLock.openUrl('
+            . $quote($lock_name) . ','
+            . $quote($url) . ','
+            . $quote($message)
+            . ');';
+    }
+
+    /**
      * Init the tools available for the GUI
      * @param $with_task_selection - show the tool for task selection, if possible
      *                               The task is identified by the query parameter task_id

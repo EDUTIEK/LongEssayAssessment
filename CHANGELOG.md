@@ -3,6 +3,16 @@
 Please look at the [changelog of version 3](https://github.com/EDUTIEK/LongEssayAssessment/blob/release3_ilias9/CHANGELOG.md)
 for changes in that version.
 
+## Version 10.7 (2026-12-23)
+
+Bug Fixes
+- Application of writing steps after transmission error (#49007)
+- Reactivate cross symbol in image based PDF marking
+- Prevent opening writer or corrector app in parallel browser windows
+- Warn when writer or corrector app window is closed with unsent changes
+- Fault-tolerant cloning of writing settings
+- Detecting context change with unsent changes in writer app 
+
 ## Version 10.6 (2026-12-04)
 
 Bug fixes

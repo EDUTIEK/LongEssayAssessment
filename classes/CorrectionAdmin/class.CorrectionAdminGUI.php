@@ -507,7 +507,11 @@ class CorrectionAdminGUI extends BaseGUI
     {
         $this->ctrl->setParameter($this, 'task_id', $task_id);
         $this->ctrl->setParameter($this, 'writer_id', $writer_id);
-        return $this->ctrl->getLinkTarget($this, 'viewCorrection');
+        return $this->instanceLockAction(
+            'edutiek-assessment-corrector',
+            $this->ctrl->getLinkTarget($this, 'viewCorrection'),
+            $this->plugin->txt('message_corrector_already_open')
+        );
     }
 
     public function setUnsubmittedAsFinalizedAction()

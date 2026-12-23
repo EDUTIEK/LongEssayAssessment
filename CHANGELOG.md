@@ -3,7 +3,7 @@
 Please look at the [changelog of version 3](https://github.com/EDUTIEK/LongEssayAssessment/blob/release3_ilias9/CHANGELOG.md)
 for changes in that version.
 
-## Upcoming Version
+## Version 10.7 (2026-12-23)
 
 Bug Fixes
 - Application of writing steps after transmission error (#49007)
